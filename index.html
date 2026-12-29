@@ -763,7 +763,7 @@ function resultados(){const host=$(RES_HOST);
   if(!DB.cursos.length){host.innerHTML='<p class="empty">Aún no hay capacitaciones ni evaluaciones.</p>';return}
   if(!cur(RC))RC=porFecha()[0].id;const c=cur(RC),e=emp(c.empresaId),todos=asignados(c);
   const grupos=[...new Set(todos.flatMap(t=>t.grupos||[]))].sort();if(!grupos.includes(RG))RG='';
-  const filas=filasCurso(c,RTODOS),conR=filasCurso(c,false),ap=conR.filter(f=>f.r?.aprobado).length,des=conR.filter(f=>f.r&&!f.r.aprobado).length;
+  const filas=filasCurso(c,RTODOS),conR=filasCurso(c,false).filter(f=>f.r),ap=conR.filter(f=>f.r?.aprobado).length,des=conR.filter(f=>f.r&&!f.r.aprobado).length;
   const notas=conR.map(f=>f.r.nota),prom=notas.length?Math.round(notas.reduce((a,b)=>a+b,0)/notas.length):0,nAsig=filasCurso(c,true).length;
   const conResp=conR.filter(f=>f.r?.respuestas?.length);
   host.innerHTML=`<div class="bar"><select id="rSel" aria-label="Capacitación o evaluación">${optsCursos(RC)}</select>${grupos.length?`<select id="rGru" aria-label="Filtrar por grupo o sede" style="flex:0 1 220px"><option value="">Todos los grupos y sedes</option>${grupos.map(g=>`<option ${g===RG?'selected':''}>${h(g)}</option>`).join('')}</select>`:''}<button class="btn sm ghost" id="rRef">Actualizar</button></div>
