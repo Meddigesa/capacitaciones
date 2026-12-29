@@ -182,9 +182,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 </div></section>
 
 <section id="vAdmin" class="hide"><div class="wrap adm panel">
-  <div class="tabs lado" role="tablist" aria-label="Secciones del panel"><button role="tab" data-t="res" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Resultados</button><button role="tab" data-t="cap" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Capacitaciones</button><button role="tab" data-t="tra" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3-6 6.500-6s5.900 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .8 3.200 2.600 3.500 5.500"/></svg>Trabajadores y empresas</button><button role="tab" data-t="fir" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M5 16l1-4L16 2.500l3.500 3.500L9.500 15.500z"/></svg>Capacitadores y firmas</button></div>
+  <div class="tabs lado" role="tablist" aria-label="Secciones del panel"><button role="tab" data-t="res" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Resultados</button><button role="tab" data-t="ban" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.500C4 4.100 5.100 3 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 21H20M8 7.500h8M8 11h5"/></svg>Banco</button><button role="tab" data-t="cap" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Capacitaciones</button><button role="tab" data-t="tra" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3-6 6.500-6s5.900 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .8 3.200 2.600 3.500 5.500"/></svg>Trabajadores y empresas</button><button role="tab" data-t="fir" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M5 16l1-4L16 2.500l3.500 3.500L9.500 15.500z"/></svg>Capacitadores y firmas</button></div>
   <div><h1>Panel de capacitaciones</h1><p class="muted" style="margin:0">Programa capacitaciones con video y evaluaciones, revisa quién las completó y descarga los resultados.</p><div style="height:22px"></div>
-  <div id="tRes"></div><div id="tCap" class="hide"></div><div id="tTra" class="hide"></div><div id="tFir" class="hide"></div></div>
+  <div id="tRes"></div><div id="tBan" class="hide"></div><div id="tCap" class="hide"></div><div id="tTra" class="hide"></div><div id="tFir" class="hide"></div></div>
 </div></section>
 
 <style>
@@ -256,6 +256,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .clist tr{cursor:pointer}.clist tr:hover td{background:var(--soft)}
 .pw{font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:.08em}
 .modal{background:var(--soft);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+/* ---- Banco de capacitaciones ---- */
+.bitem{padding:18px 20px;margin-bottom:12px}.bhead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.bhead>div:first-child{flex:1 1 300px;min-width:0}.bhead h4{margin:0 0 4px;font-size:18px;line-height:1.3}
+.bacc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bdet{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.bdet .picks{max-height:280px}.bdet .grid{margin-bottom:12px}
 </style>
 <section id="vLive" class="hide"></section>
 <section id="vEmp" class="hide"><div class="wrap adm" id="empBox"></div></section>
@@ -744,8 +747,9 @@ const TIPO_TXT={unica:'Opción única',vf:'Verdadero o falso',multiple:'Varias c
 const textoMensaje=c=>{const ev=`rendir la evaluación (${c.preguntas.length} preguntas, nota mínima ${c.notaMin})`+(c.tipo==='individual'?' y descargar su certificado.':'.');
   return `Estimados, se encuentra disponible ${esEv(c)?`la evaluación de la capacitación "${c.tema}"`:`la capacitación virtual "${c.tema}"`}.\n\n1. Ingresar a: ${enlaceCurso(c)}\n2. Acceder con su número de DNI y su contraseña${abierta(c)?' (si aún no está registrado, se registra al ingresar)':''}\n3. ${esEv(c)?'Elegir el tema y '+ev:'Ver el video, '+ev}\n\nPlazo máximo: ${fLarga(c.limite)}.\n\nSaludos,\nEquipo SST · Meddigesa`};
 function admin(){RO=false;RES_HOST='#tRes';ver('vAdmin');$$('#vAdmin .tabs button').forEach(b=>{const on=b.dataset.t===TAB;b.setAttribute('aria-selected',on);if(on&&b.parentElement.scrollWidth>b.parentElement.clientWidth)b.parentElement.scrollLeft=b.offsetLeft-16});
-  ['res','cap','tra','fir'].forEach(t=>$('#t'+t[0].toUpperCase()+t.slice(1)).classList.toggle('hide',t!==TAB));
-  ({res:resultados,cap:capacitaciones,tra:trabajadores,fir:firmas})[TAB]()}
+  ['res','ban','cap','tra','fir'].forEach(t=>$('#t'+t[0].toUpperCase()+t.slice(1)).classList.toggle('hide',t!==TAB));
+  if(TAB!=='ban')$('#tBan').innerHTML='';if(TAB!=='cap')$('#tCap').innerHTML=''; // comparten el editor: sus campos no deben repetirse en la página
+  ({res:resultados,ban:banco,cap:capacitaciones,tra:trabajadores,fir:firmas})[TAB]()}
 const porFecha=()=>DB.cursos.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha));
 const optsCursos=sel=>porFecha().map(c=>`<option value="${h(c.id)}" ${c.id===sel?'selected':''}>${h(fCorta(c.fecha))} · ${esEv(c)?'Evaluación':'Video'} · ${h(c.tema)}${RO?'':' · '+h(emp(c.empresaId)?.razon||'')}</option>`).join('');
 const optsEmp=sel=>DB.empresas.map(e=>`<option value="${h(e.id)}" ${e.id===sel?'selected':''}>${h(e.razon)}</option>`).join('');
@@ -824,7 +828,7 @@ async function panelQR(c,host){const url=enlaceCurso(c);
   $('#qrX').onclick=()=>host.innerHTML='';
   $('#qrC').onclick=()=>{$('#qrU').select();navigator.clipboard?.writeText(url).then(()=>toast('Enlace copiado'),()=>toast('Selecciona el enlace y cópialo'))};
   $('#qrD').onclick=()=>ocupado($('#qrD'),async()=>guardar(`QR ${limpio(c.tema)}.png`,await qrAfiche(c,url)));
-  try{const cv=await qrImg(url,6);$('#qrBox').innerHTML='';const im=new Image();im.alt='Código QR';im.src=cv.toDataURL('image/png');im.style.cssText='width:190px;image-rendering:pixelated';$('#qrBox').append(im)}catch(e){$('#qrBox').textContent='No se pudo generar el QR.'}}
+  try{const cv=await qrImg(url,6);$('#qrBox').innerHTML='';const im=new Image();im.alt='Código QR';im.src=cv.toDataURL('image/png');im.style.cssText='width:190px;image-rendering:pixelated';$('#qrBox').append(im)}catch(e){const q=$('#qrBox');if(q)q.textContent='No se pudo generar el QR.'}}
 
 function panelGrupal(c,filas,e){
   const cf=conFirma(c),orden=a=>a.map(f=>f.t).sort((x,y)=>x.nombre.localeCompare(y.nombre));
@@ -863,6 +867,51 @@ async function exportMatriz(c,filas){
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Asistencia');
   await guardar(`Matriz ${MES[d.getMonth()]} ${limpio(c.tema)}.xlsx`,new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
 
+/* ---- Banco de capacitaciones ---- */
+let BQ='',BX=null,BM='';
+const enBanco=id=>(DB.banco||[]).find(b=>b.id===id),vinculadas=id=>porFecha().filter(c=>c.bancoId===id);
+const aEditar=x=>{const e=JSON.parse(JSON.stringify(x));e._sel=false;e.preguntas=e.preguntas.map(p=>{const o=p.tipo==='vf'?['','','','']:p.o.slice();while(o.length<4)o.push('');return {...nuevaP(p.tipo),...p,o,ks:p.ks||[],img:p.img||'',seg:p.seg||0}});return e};
+const nuevoContenido=mod=>{const ev=mod==='evaluacion',k=(DB.capacitadores||[])[0];return {id:null,tema:'',youtube:'',horas:1,minVer:10,notaMin:70,intentos:ev?1:3,tipo:ev?'ninguno':'individual',modalidad:mod,segPregunta:ev?20:0,
+  capN:k?k.nombre:'',capC:k?lineas(k):'',capId:k?.id||'',temaVisual:'meddigesa',color:'',fondo:'',musica:ev?'energia':'ninguna',preguntas:[nuevaP(),nuevaP('vf'),nuevaP()]}};
+const editarBanco=b=>{ED={...aEditar(b),_banco:true,empresaId:'',fecha:HOY,limite:HOY,asignados:'todos'};editor()};
+const plural=(n,uno,varios)=>`${n} ${n===1?uno:varios}`;
+function banco(){
+  if(ED)return editor();
+  const bs=(DB.banco||[]).slice().sort((a,b)=>a.tema.localeCompare(b.tema));
+  $('#tBan').innerHTML=`<div class="bar"><h3 style="margin:0;margin-right:auto;font-size:20px">Banco de capacitaciones (${bs.length})</h3><button class="btn ghost" id="bEv">+ Nueva evaluación</button><button class="btn" id="bCap">+ Nueva capacitación con video</button></div>
+  <p class="note" style="margin:-4px 0 16px">Crea cada capacitación una sola vez, con su banco de preguntas, y vincúlala a las empresas que quieras. Cada empresa tiene su propio enlace, plazo, resultados y certificados.</p>
+  ${bs.length?`<div class="bar"><input id="bBus" type="search" placeholder="Buscar por tema" aria-label="Buscar en el banco" value="${h(BQ)}" style="flex:1 1 260px"><span class="note" id="bCnt" style="margin:0"></span></div>`:''}
+  <div id="bList">${bs.map(b=>{const vs=vinculadas(b.id),ne=new Set(vs.map(c=>c.empresaId)).size;return `<div class="box bitem" data-b="${h(b.id)}" data-s="${h(sinTildes(b.tema))}"><div class="bhead"><div><h4>${h(b.tema)}</h4><span class="muted">${esEv(b)?'Evaluación':'Video + evaluación'} · ${plural(b.preguntas.length,'pregunta','preguntas')} · nota mín. ${h(b.notaMin)} · ${ne?`<b>${plural(ne,'empresa vinculada','empresas vinculadas')}</b>`:'sin empresas vinculadas'}</span>${!esEv(b)&&!ytId(b.youtube)?' <span class="chip warn">Falta video</span>':''}</div>
+    <div class="bacc"><button class="btn sm" data-bv="${h(b.id)}">Vincular a empresas</button>${vs.length?`<button class="btn sm ghost" data-bx="${h(b.id)}" aria-expanded="${BX===b.id&&BM==='ver'}">Ver empresas</button>`:''}<button class="btn sm ghost" data-be="${h(b.id)}">Editar</button><button class="x" data-bd="${h(b.id)}">Eliminar</button></div></div>${BX===b.id?`<div class="bdet">${BM==='vincular'?bancoVincular(b,vs):bancoEmpresas(vs)}</div>`:''}</div>`}).join('')||'<p class="empty">El banco está vacío. Crea tu primera capacitación, o entra en la pestaña Capacitaciones y pasa al banco una que ya tengas.</p>'}</div>`;
+  const nueva=mod=>editarBanco(nuevoContenido(mod));$('#bCap').onclick=()=>nueva('asincronica');$('#bEv').onclick=()=>nueva('evaluacion');
+  const filtrar=()=>{const q=sinTildes(BQ.trim()).split(/\s+/).filter(Boolean);let n=0;$$('#bList [data-b]').forEach(x=>{const ok=q.every(w=>x.dataset.s.includes(w));x.classList.toggle('hide',!ok);if(ok)n++});$('#bCnt').textContent=q.length?plural(n,'resultado','resultados'):''};
+  if($('#bBus')){$('#bBus').oninput=e=>{BQ=e.target.value;filtrar()};filtrar()}
+  const abrir=(id,modo)=>{const cerrar=BX===id&&BM===modo;BX=cerrar?null:id;BM=modo;banco();if(!cerrar)$('.bdet')?.scrollIntoView({block:'nearest'})};
+  $$('[data-bv]').forEach(b=>b.onclick=()=>{if(!DB.empresas.length){toast('Primero registra una empresa');TAB='tra';return admin()}abrir(b.dataset.bv,'vincular')});
+  $$('[data-bx]').forEach(b=>b.onclick=()=>abrir(b.dataset.bx,'ver'));
+  $$('[data-be]').forEach(b=>b.onclick=()=>editarBanco(enBanco(b.dataset.be)));
+  $$('[data-bd]').forEach(b=>b.onclick=()=>{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent=vinculadas(b.dataset.bd).length?'¿Eliminar del banco? Las empresas conservan la suya':'¿Eliminar del banco?';return}
+    ocupado(b,async()=>{await adm('borrarBanco',{id:b.dataset.bd});BX=null;toast('Eliminada del banco');if(TAB==='ban')banco()})});
+  $$('[data-br]').forEach(b=>b.onclick=()=>{RC=b.dataset.br;RG='';RTODOS=false;TAB='res';admin()});
+  $$('[data-bc]').forEach(b=>b.onclick=()=>{ED=aEditar(cur(b.dataset.bc));TAB='cap';admin()});
+  $$('[data-bq]').forEach(b=>b.onclick=()=>{panelQR(cur(b.dataset.bq),$('#bQR'));$('#bQR').scrollIntoView({block:'nearest'})});
+  if($('#vForm')){const cuenta=()=>{const n=$$('#vPicks input:checked').length;$('#vGo').disabled=!n;$('#vGo').textContent=n?`Vincular a ${plural(n,'empresa','empresas')}`:'Elige las empresas'};
+    $('#vPicks').onchange=cuenta;cuenta();
+    $('#vBus').oninput=e=>{const q=sinTildes(e.target.value.trim());$$('#vPicks label').forEach(l=>l.classList.toggle('hide',!l.dataset.s.includes(q)))};
+    $('#vAll').onclick=()=>{$$('#vPicks label:not(.hide) input').forEach(x=>x.checked=true);cuenta()};$('#vNone').onclick=()=>{$$('#vPicks label:not(.hide) input').forEach(x=>x.checked=false);cuenta()};
+    $('#vForm').onsubmit=e=>{e.preventDefault();const empresas=$$('#vPicks input:checked').map(x=>x.value),fecha=$('#vFec').value,limite=$('#vLim').value;
+      if(!fecha||!limite){$('#vErr').textContent='Completa la fecha y el plazo.';return}if(limite<fecha){$('#vErr').textContent='El plazo no puede ser anterior a la fecha de la capacitación.';return}$('#vErr').textContent='';
+      ocupado($('#vGo'),async()=>{const d=await adm('vincularBanco',{id:BX,empresas,fecha,limite});BM='ver';if(TAB==='ban')banco();
+        toast((d.creadas.length?`Vinculada a ${plural(d.creadas.length,'empresa','empresas')}`:'No se creó ninguna nueva')+(d.repetidas?` · ${d.repetidas} ya la ${d.repetidas===1?'tenía':'tenían'} en esa fecha`:''))})}}
+}
+function bancoVincular(b,vs){const ya=id=>vs.filter(c=>c.empresaId===id);
+  return `<form id="vForm" novalidate><div class="grid"><div><label for="vFec">${esEv(b)?'Fecha de la capacitación':'Fecha programada'}</label><input id="vFec" type="date" value="${h(HOY)}"></div><div><label for="vLim">Fecha límite</label><input id="vLim" type="date" value="${h(HOY)}"></div><div><label for="vBus">Buscar empresa</label><input id="vBus" type="search"></div></div>
+  <div class="picks" id="vPicks">${DB.empresas.slice().sort((x,y)=>x.razon.localeCompare(y.razon)).map(e=>{const y=ya(e.id);return `<label data-s="${h(sinTildes(e.razon+' '+e.ruc))}"><input type="checkbox" value="${h(e.id)}"><span>${h(e.razon)}${e.ruc?` <span class="muted">· ${h(e.ruc)}</span>`:''}${y.length?` <span class="chip">Ya vinculada · ${h(fCorta(y[0].fecha))}</span>`:''}</span></label>`}).join('')}</div>
+  <div class="bar" style="margin:12px 0 0"><button class="btn sm" id="vGo">Vincular</button><button type="button" class="btn sm ghost" id="vAll">Marcar visibles</button><button type="button" class="btn sm ghost" id="vNone">Desmarcar visibles</button></div><p class="err" id="vErr" role="alert"></p>
+  <p class="note">Queda abierta a toda la empresa, con su propio enlace y QR. Para limitarla a algunos trabajadores o cambiar el plazo de una empresa, usa «Editar» en «Ver empresas».</p></form>`}
+function bancoEmpresas(vs){return `<div id="bQR"></div><div class="scroll"><table class="stack"><thead><tr><th>Empresa</th><th>Plazo</th><th>Avance</th><th></th></tr></thead><tbody>${vs.map(c=>{const rs=DB.resultados.filter(r=>r.cursoId===c.id);
+  return `<tr><td><b>${h(emp(c.empresaId)?.razon||'')}</b><br><span class="muted">${h(fCorta(c.fecha))}</span></td><td>${h(fCorta(c.limite))} <span class="chip ${c.limite>=HOY?'ok':''}">${c.limite>=HOY?'Vigente':'Cerrada'}</span></td><td style="white-space:nowrap">Rindieron: ${rs.length}${abierta(c)?'':' de '+asignados(c).length}<br>Aprobaron: ${rs.filter(r=>r.aprobado).length}</td><td><div class="bacc"><button class="btn sm" data-br="${h(c.id)}">Resultados y certificados</button><button class="btn sm ghost" data-bq="${h(c.id)}">QR</button><button class="btn sm ghost" data-bc="${h(c.id)}">Editar</button></div></td></tr>`}).join('')}</tbody></table></div>`}
+
 /* ---- Capacitaciones y evaluaciones ---- */
 const nuevaP=(tipo='unica')=>({tipo,q:'',o:['','','',''],k:0,ks:[],img:'',seg:0});
 function capacitaciones(){
@@ -870,32 +919,30 @@ function capacitaciones(){
   $('#tCap').innerHTML=`<div class="bar"><h3 style="margin:0;margin-right:auto;font-size:20px">Capacitaciones y evaluaciones</h3><button class="btn ghost" id="nEv">+ Nueva evaluación</button><button class="btn" id="nCap">+ Nueva capacitación con video</button></div>
   <div id="capBox"></div>
   ${DB.cursos.length?`<div class="box scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Tema</th><th>Tipo</th><th>Empresa</th><th>Acceso</th><th>Plazo</th><th>Certificado</th><th></th></tr></thead><tbody>
-  ${porFecha().map(c=>`<tr><td>${h(fCorta(c.fecha))}</td><td><b>${h(c.tema)}</b><br><span class="muted">${h(c.preguntas.length)} preguntas · nota mín. ${h(c.notaMin)}${esEv(c)&&c.segPregunta?` · ${h(c.segPregunta)} s`:''}</span></td><td>${esEv(c)?'Evaluación':'Video + evaluación'}${!esEv(c)&&!ytId(c.youtube)?'<br><span class="chip warn">Falta video</span>':''}</td><td>${h(emp(c.empresaId)?.razon||'')}</td><td>${abierta(c)?'Toda la empresa':`${h(c.asignados.length)} seleccionados`}</td><td>${h(fCorta(c.limite))}</td><td>${({grupal:'Grupal',individual:'Individual',ninguno:'Sin certificado'})[c.tipo]||''}</td>
-    <td style="white-space:nowrap"><button class="btn sm ghost" data-ed="${h(c.id)}">Editar</button> <button class="btn sm ghost" data-qr="${h(c.id)}">QR</button> <button class="btn sm ghost" data-lv="${h(c.id)}">En vivo</button></td></tr>`).join('')}
+  ${porFecha().map(c=>`<tr><td>${h(fCorta(c.fecha))}</td><td><b>${h(c.tema)}</b><br><span class="muted">${h(c.preguntas.length)} preguntas · nota mín. ${h(c.notaMin)}${esEv(c)&&c.segPregunta?` · ${h(c.segPregunta)} s`:''}</span>${c.bancoId?' <span class="chip">Del banco</span>':''}</td><td>${esEv(c)?'Evaluación':'Video + evaluación'}${!esEv(c)&&!ytId(c.youtube)?'<br><span class="chip warn">Falta video</span>':''}</td><td>${h(emp(c.empresaId)?.razon||'')}</td><td>${abierta(c)?'Toda la empresa':`${h(c.asignados.length)} seleccionados`}</td><td>${h(fCorta(c.limite))}</td><td>${({grupal:'Grupal',individual:'Individual',ninguno:'Sin certificado'})[c.tipo]||''}</td>
+    <td style="white-space:nowrap"><button class="btn sm ghost" data-ed="${h(c.id)}">Editar</button> <button class="btn sm ghost" data-qr="${h(c.id)}">QR</button> <button class="btn sm ghost" data-lv="${h(c.id)}">En vivo</button>${c.bancoId?'':` <button class="btn sm ghost" data-ab="${h(c.id)}">Pasar al banco</button>`}</td></tr>`).join('')}
   </tbody></table></div>`:'<p class="empty">Aún no hay capacitaciones ni evaluaciones programadas.</p>'}`;
-  const nuevo=mod=>{if(!DB.empresas.length){toast('Primero registra una empresa');TAB='tra';return admin()}const ev=mod==='evaluacion';
-    ED={id:null,empresaId:DB.empresas[0].id,tema:'',fecha:HOY,limite:HOY,youtube:'',horas:1,minVer:10,notaMin:70,intentos:ev?1:3,tipo:ev?'ninguno':'individual',modalidad:mod,segPregunta:ev?20:0,
-      capN:'',capC:'',capId:(DB.capacitadores||[])[0]?.id||'',asignados:'todos',temaVisual:'meddigesa',color:'',fondo:'',musica:ev?'energia':'ninguna',preguntas:[nuevaP(),nuevaP('vf'),nuevaP()]};
-    const k0=capPorId(ED.capId);if(k0){ED.capN=k0.nombre;ED.capC=lineas(k0)}editor()};
+  const nuevo=mod=>{if(!DB.empresas.length){toast('Primero registra una empresa');TAB='tra';return admin()}ED={...nuevoContenido(mod),empresaId:DB.empresas[0].id,fecha:HOY,limite:HOY,asignados:'todos'};editor()};
   $('#nCap').onclick=()=>nuevo('asincronica');$('#nEv').onclick=()=>nuevo('evaluacion');
-  $$('[data-ed]').forEach(b=>b.onclick=()=>{ED=JSON.parse(JSON.stringify(cur(b.dataset.ed)));ED._sel=false;
-    ED.preguntas=ED.preguntas.map(p=>{const o=p.tipo==='vf'?['','','','']:p.o.slice();while(o.length<4)o.push('');return {...nuevaP(p.tipo),...p,o,ks:p.ks||[],img:p.img||'',seg:p.seg||0}});editor()});
+  $$('[data-ed]').forEach(b=>b.onclick=()=>{ED=aEditar(cur(b.dataset.ed));editor()});
+  $$('[data-ab]').forEach(b=>b.onclick=()=>ocupado(b,async()=>{const d=await adm('cursoABanco',{id:b.dataset.ab});BX=d.nuevoId;BM='ver';BQ='';TAB='ban';toast('Guardada en el banco');admin()}));
   $$('[data-qr]').forEach(b=>b.onclick=()=>{panelQR(cur(b.dataset.qr),$('#capBox'));$('#capBox').scrollIntoView({block:'nearest'})});
   $$('[data-lv]').forEach(b=>b.onclick=()=>ocupado(b,()=>abrirVivo(b.dataset.lv,false)))}
 let SEL=new Set();
-function editor(){const c=ED,ev=esEv(c),trab=DB.trabajadores.filter(t=>t.empresaId===c.empresaId).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+function editor(){const c=ED,ev=esEv(c),bk=!!c._banco,nv=bk&&c.id?vinculadas(c.id).filter(x=>!DB.resultados.some(r=>r.cursoId===x.id)).length:0,volver=()=>{ED=null;bk?banco():capacitaciones()},trab=DB.trabajadores.filter(t=>t.empresaId===c.empresaId).sort((a,b)=>a.nombre.localeCompare(b.nombre));
   if(c._sel!==true){SEL=new Set(c.asignados==='todos'?[]:c.asignados);c._sel=true}
   const grupos=[...new Set(trab.flatMap(t=>t.grupos||[]))].sort();
   const f=(id,lab,val,type='text',extra='',cls='')=>`<div class="${cls}"><label for="${id}">${lab}</label><input id="${id}" type="${type}" value="${h(val)}" ${extra}></div>`;
   const SEGS=[0,5,10,15,20,30,45,60,90,120];
-  $('#tCap').innerHTML=`<button class="back" id="edBack">← Volver a la lista</button><h2 style="margin:6px 0 18px;font-size:28px">${c.id?'Editar':'Nueva'} ${ev?'evaluación':'capacitación'}</h2>
+  $(bk?'#tBan':'#tCap').innerHTML=`<button class="back" id="edBack">← Volver ${bk?'al banco':'a la lista'}</button><h2 style="margin:6px 0 18px;font-size:28px">${c.id?'Editar':'Nueva'} ${ev?'evaluación':'capacitación'}${bk?' del banco':''}</h2>
+  ${c.bancoId&&!bk?`<div class="modal">Esta capacitación viene del banco. Lo que cambies aquí solo afecta a <b>${h(emp(c.empresaId)?.razon||'')}</b>.</div>`:''}
   <div class="box"><h3>Tipo de actividad</h3>
     <div class="seg" role="radiogroup" aria-label="Tipo de actividad"><label><input type="radio" name="eMod" value="asincronica" ${ev?'':'checked'}> Capacitación asincrónica: video + evaluación</label><label><input type="radio" name="eMod" value="evaluacion" ${ev?'checked':''}> Solo evaluación, después de una capacitación presencial o virtual</label></div>
     <p class="note" style="margin:0">${ev?'Los trabajadores entran con el enlace o el QR, eligen el tema y resuelven la evaluación en simultáneo, con puntaje y podio.':'El trabajador ve el video de YouTube y luego rinde la evaluación.'}</p></div>
   <div class="box"><h3>Datos generales</h3><div class="grid">
-    <div><label for="eEmp">Empresa cliente</label><select id="eEmp">${optsEmp(c.empresaId)}</select></div>
+    <div class="${bk?'hide':''}"><label for="eEmp">Empresa cliente</label><select id="eEmp">${optsEmp(c.empresaId)}</select></div>
     ${f('eTema','Tema',c.tema)}
-    ${f('eFecha',ev?'Fecha de la capacitación':'Fecha programada',c.fecha,'date')}${f('eLim',ev?'Fecha límite para rendir':'Fecha límite',c.limite,'date')}
+    ${f('eFecha',ev?'Fecha de la capacitación':'Fecha programada',c.fecha,'date','',bk?'hide':'')}${f('eLim',ev?'Fecha límite para rendir':'Fecha límite',c.limite,'date','',bk?'hide':'')}
     ${f('eYt','Enlace del video en YouTube',c.youtube,'url','placeholder="https://youtu.be/…"',ev?'hide':'')}
     ${f('eH','Duración de la capacitación (horas)',c.horas,'number','min="1" max="8"')}${f('eMv','Tiempo mínimo de video (min)',c.minVer,'number','min="0" step="0.5"',ev?'hide':'')}
     <div class="${ev?'':'hide'}"><label for="eSeg">Tiempo por pregunta</label><select id="eSeg">${SEGS.map(s=>`<option value="${s}" ${Number(c.segPregunta)===s?'selected':''}>${s?s+' segundos':'Sin límite'}</option>`).join('')}</select></div>
@@ -904,7 +951,7 @@ function editor(){const c=ED,ev=esEv(c),trab=DB.trabajadores.filter(t=>t.empresa
     <div><label for="eCap">Capacitador que firma</label><select id="eCap">${(DB.capacitadores||[]).map(k=>`<option value="${h(k.id)}" ${k.id===c.capId?'selected':''}>${h(k.nombre)}${k.firma?'':' (sin firma cargada)'}</option>`).join('')}<option value="" ${c.capId?'':'selected'}>Otro: escribir nombre (sin firma)</option></select></div>
     ${f('eCapN','Nombre del capacitador',c.capN,'text','',c.capId?'hide':'')}${f('eCapC','Cargo del capacitador',c.capC,'text','',c.capId?'hide':'')}
   </div></div>
-  <div class="box"><h3>¿Quiénes pueden rendirla?</h3>
+  <div class="box ${bk?'hide':''}"><h3>¿Quiénes pueden rendirla?</h3>
     <div class="seg" role="radiogroup" aria-label="Acceso"><label><input type="radio" name="eModo" value="todos" ${c.asignados==='todos'?'checked':''}> Toda la empresa, con el enlace o el QR</label><label><input type="radio" name="eModo" value="sel" ${c.asignados!=='todos'?'checked':''}> Solo trabajadores seleccionados</label></div>
     <p class="note" style="margin:0 0 10px">Con “Toda la empresa” no necesitas saber quiénes asistirán: cada trabajador entra con su DNI. Si no está registrado, se registra al ingresar con su nombre, sede y correo, y recibe su contraseña.</p>
     <div id="ePick" class="${c.asignados==='todos'?'hide':''}">
@@ -926,7 +973,8 @@ function editor(){const c=ED,ev=esEv(c),trab=DB.trabajadores.filter(t=>t.empresa
     <p class="note" style="margin:-6px 0 14px">Elige el tipo de cada pregunta. Puedes agregar una imagen${ev?' y cambiar el tiempo de una pregunta en particular':''}.</p>
     ${c.preguntas.map((p,i)=>editorPregunta(p,i,c.preguntas.length,ev,SEGS)).join('')}
   </div>
-  <div class="bar"><button class="btn" id="eSave">Guardar ${ev?'evaluación':'capacitación'}</button>${c.id?`<button class="btn ghost" id="eLink">Ver enlace y QR</button><button class="btn ghost" id="eDel" style="margin-left:auto">Eliminar</button>`:''}</div><p class="err" id="eErr" role="alert"></p><div id="eQR"></div>`;
+  ${nv?`<label style="font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:0 0 14px"><input type="checkbox" id="eApl" checked style="width:20px;height:20px;flex:none;accent-color:#0000F4"><span>Aplicar también a ${plural(nv,'empresa vinculada que aún no tiene resultados','capacitaciones vinculadas que aún no tienen resultados')}. Reemplaza su contenido y sus preguntas; conserva sus fechas y trabajadores. Las que ya tienen resultados no cambian.</span></label>`:''}
+  <div class="bar"><button class="btn" id="eSave">Guardar ${bk?'en el banco':ev?'evaluación':'capacitación'}</button>${c.id&&!bk?`<button class="btn ghost" id="eLink">Ver enlace y QR</button><button class="btn ghost" id="eDel" style="margin-left:auto">Eliminar</button>`:''}</div><p class="err" id="eErr" role="alert"></p><div id="eQR"></div>`;
   const prev=()=>{$('#dPrev').innerHTML=juego(c,`<div class="gtop"><span class="pill">1 / ${c.preguntas.length}</span><span class="sp"></span>${ev&&c.segPregunta?`<span class="gtime">${c.segPregunta}</span>`:''}</div><div class="qcard"><h2>${h(c.preguntas[0]?.q||'Así se verá tu pregunta')}</h2></div><div class="tiles">${[0,1,2,3].map(j=>`<div class="tile t${j}">${FORMAS[j]}<span>Opción ${LET[j]}</span></div>`).join('')}</div>`,'prev')};prev();
   const leer=()=>{c.empresaId=$('#eEmp').value;c.tema=$('#eTema').value.trim();c.fecha=$('#eFecha').value;c.limite=$('#eLim').value;c.youtube=$('#eYt').value.trim();
     c.modalidad=$('input[name=eMod]:checked').value;c.segPregunta=+$('#eSeg').value||0;
@@ -937,7 +985,7 @@ function editor(){const c=ED,ev=esEv(c),trab=DB.trabajadores.filter(t=>t.empresa
       const k=$(`input[name="k${i}"]:checked`);if(k)p.k=+k.value;if(p.tipo==='multiple')p.ks=$$(`[data-ks="${i}"]:checked`).map(x=>+x.value);
       const sg=$(`[data-seg="${i}"]`);p.seg=sg?+sg.value||0:0})};
   const rerender=()=>{leer();editor()};
-  $('#edBack').onclick=()=>{MUS.parar();ED=null;capacitaciones()};
+  $('#edBack').onclick=()=>{MUS.parar();volver()};
   $('#eCap').onchange=rerender;$('#eEmp').onchange=()=>{leer();c.asignados='todos';SEL=new Set();editor()};
   $$('input[name=eMod]').forEach(r=>r.onchange=()=>{leer();if(esEv(c)&&!c.segPregunta)c.segPregunta=20;editor()});
   $$('input[name=eModo]').forEach(r=>r.onchange=()=>$('#ePick').classList.toggle('hide',r.value==='todos'&&r.checked));
@@ -984,12 +1032,14 @@ function editor(){const c=ED,ev=esEv(c),trab=DB.trabajadores.filter(t=>t.empresa
       if(p.tipo==='texto'&&!llenas)e.push(`pregunta ${n}: al menos una respuesta aceptada`)});
     if(e.length){$('#eErr').textContent='Falta: '+e.slice(0,4).join('; ')+(e.length>4?'…':'')+'.';return}
     $('#eErr').textContent='';
-    const {_sel,...base}=c;const envio={...base,preguntas:c.preguntas.map(p=>{const out={tipo:p.tipo,q:p.q,img:p.img||'',seg:p.seg||0};
+    const {_sel,_banco,...base}=c;const envio={...base,preguntas:c.preguntas.map(p=>{const out={tipo:p.tipo,q:p.q,img:p.img||'',seg:p.seg||0};
       if(p.tipo==='vf')return {...out,o:['Verdadero','Falso'],k:p.k>1?0:p.k};
       const idx=p.o.map((x,j)=>x?j:-1).filter(j=>j>=0),o=idx.map(j=>p.o[j]);
       if(p.tipo==='unica')return {...out,o,k:Math.max(0,idx.indexOf(p.k))};
       if(p.tipo==='multiple')return {...out,o,ks:p.ks.filter(j=>idx.includes(j)).map(j=>idx.indexOf(j))};
       return {...out,o}})};
+    if(bk){const {empresaId,fecha,limite,asignados:_as,...item}=envio;return ocupado($('#eSave'),async()=>{const d=await adm('guardarBanco',{item,aplicar:!!$('#eApl')?.checked});MUS.parar();
+      if(!c.id){BX=d.nuevoId;BM='vincular';BQ=''}toast('Guardada en el banco'+(d.aplicadas?` · ${plural(d.aplicadas,'capacitación actualizada','capacitaciones actualizadas')}`:''));ED=null;if(TAB==='ban')banco()})}
     ocupado($('#eSave'),async()=>{const d=await adm('guardarCurso',{curso:envio});MUS.parar();RC=d.nuevoId||c.id;ED=null;toast(esEv(c)?'Evaluación guardada':'Capacitación guardada');capacitaciones();
       if(!c.id){panelQR(cur(RC),$('#capBox'))}})}}
 function editorPregunta(p,i,n,ev,SEGS){
